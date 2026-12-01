@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { TogetherMember } from '../services/streamTogether'
+import { t } from '../i18n'
 
 defineProps<{
   members: TogetherMember[]
@@ -12,7 +13,7 @@ const emit = defineEmits<{
 
 <template>
   <div class="squad-section">
-    <h3 class="section-title">Found SquadMembers</h3>
+    <h3 class="section-title">{{ t('squad.heading') }}</h3>
     <div class="squad-grid">
       <button
         v-for="member in members"

@@ -8,6 +8,8 @@ import { parseStreamInput } from './utils/parseStreamInput'
 import { formatTimeParam, parseTimeParam } from './utils/timeParam'
 import { VOD_COLORS } from './utils/colors'
 import { APP_BASE } from './config'
+import { t } from './i18n'
+import LanguageSelect from './components/LanguageSelect.vue'
 import { version as appVersion, commit as appCommit, build as appBuild } from 'virtual:app-version'
 import {
   onBridge,
@@ -95,7 +97,7 @@ const localEntries = computed(() =>
 
 const sidebarEntries = computed(() =>
   entries.value.map((e) =>
-    isPopout || !e.windowId ? e : { ...e, label: `${e.label} (Popout)` },
+    isPopout || !e.windowId ? e : { ...e, label: `${e.label}${t('streams.popoutSuffix')}` },
   ),
 )
 
@@ -548,7 +550,7 @@ async function copyShareUrl() {
       copied.value = false
     }, 2000)
   } catch {
-    addError.value = 'Link konnte nicht kopiert werden'
+    addError.value = t('link.failed')
   }
 }
 
@@ -578,7 +580,7 @@ function addEntry(spec: StreamSpec, info?: VideoInfo) {
     channel: spec.channel,
     mode: spec.mode,
     vodId: spec.mode === 'vod' ? spec.vodId : undefined,
-    label: spec.channel || info?.channel || `Video ${spec.vodId}`,
+    label: spec.channel || info?.channel || t('streams.vodLabel', { id: spec.vodId }),
     delay: spec.delay,
     vodStart: info?.startDate.getTime(),
     duration: info?.duration,
@@ -661,7 +663,7 @@ async function addStreams(specs: StreamSpec[], allowRedirect: boolean) {
   for (let index = 0; index < specs.length; index++) {
     const spec = specs[index]
     if (!modeAllowed(spec.mode)) {
-      addError.value = 'Eingabe passt nicht zum aktuellen Modus (Live oder VOD)'
+      addError.value = t('add.modeMismatch')
       continue
     }
 
@@ -680,13 +682,13 @@ async function addStreams(specs: StreamSpec[], allowRedirect: boolean) {
         return
       }
       addError.value = err instanceof AuthRequiredError
-        ? 'Twitch-Anmeldung fehlgeschlagen'
-        : 'VOD konnte nicht geladen werden'
+        ? t('add.authFailed')
+        : t('add.vodLoadFailed')
       continue
     }
 
     if (!modeAllowed(spec.mode)) {
-      addError.value = 'Eingabe passt nicht zum aktuellen Modus (Live oder VOD)'
+      addError.value = t('add.modeMismatch')
       continue
     }
     addEntry(spec, info)
@@ -820,7 +822,9 @@ function updateLatencies() {
   for (const entry of localEntries.value) {
     if (entry.mode !== 'live') continue
     const seconds = getLatency(entry.id)
-    labels[entry.id] = seconds === null ? '–' : `Latenz ${seconds.toFixed(1)} s`
+    labels[entry.id] = seconds === null
+      ? t('streams.latencyUnknown')
+      : t('streams.latency', { seconds: seconds.toFixed(1) })
   }
   latencyLabels.value = labels
 }
@@ -905,14 +909,14 @@ const thumbPlacement = computed(() => {
           class="view-toggle"
           @click="toggleViewMode"
         >
-          {{ viewMode === 'tiled' ? 'Fokusmodus' : 'Kachelmodus' }}
+          {{ viewMode === 'tiled' ? t('view.toFocus') : t('view.toTiled') }}
         </button>
         <button
           v-if="!isPopout && entries.length > 0"
           class="view-toggle"
           @click="openPopout"
         >
-          Popout erstellen
+          {{ t('popout.create') }}
         </button>
         <PlayerControls
           :entries="displayEntries"
@@ -949,38 +953,41 @@ const thumbPlacement = computed(() => {
           class="view-toggle"
           @click="copyShareUrl"
         >
-          {{ copied ? 'Link kopiert' : 'Link kopieren' }}
+          {{ copied ? t('link.copied') : t('link.copy') }}
         </button>
       </div>
-      <div v-if="!isPopout && panelOpen" class="app-version" :title="`Build ${appBuild}`">
-        v{{ appVersion }} · {{ appCommit }}
+      <div v-if="panelOpen" class="sidebar-footer">
+        <LanguageSelect />
+        <div v-if="!isPopout" class="app-version" :title="t('version.build', { build: appBuild })">
+          v{{ appVersion }} · {{ appCommit }}
+        </div>
       </div>
       <div class="panel-compact" v-show="!panelOpen">
         <div class="spacer" style="height: 136px"></div>
         <button
           v-if="entries.length > 0"
           class="icon-btn"
-          :title="viewMode === 'tiled' ? 'Fokusmodus' : 'Kachelmodus'"
+          :title="viewMode === 'tiled' ? t('view.toFocus') : t('view.toTiled')"
           @click="toggleViewMode"
           style="margin-bottom: 6px;"
         >&#9633;</button>
         <template v-if="showPlayback && entries.length > 0">
           <button
             class="icon-btn"
-            title="Alle starten"
+            :title="t('playback.playAll')"
             @click="playEverything"
             style="margin-bottom: 6px;"
           >&#9654;</button>
           <button
             class="icon-btn"
-            title="Alle pausieren"
+            :title="t('playback.pauseAll')"
             @click="pauseEverything"
             :style="currentMode === 'vod' ? 'margin-bottom: 6px;' : ''"
           >&#10074;&#10074;</button>
           <button
             v-if="currentMode === 'vod'"
             class="icon-btn"
-            title="Synchronisieren"
+            :title="t('playback.sync')"
             @click="syncAll"
           >&#8635;</button>
         </template>
@@ -1044,8 +1051,8 @@ const thumbPlacement = computed(() => {
             <div class="thumb-actions">
               <button
                 class="thumb-action"
-                title="Nur fokussieren"
-                aria-label="Nur fokussieren"
+                :title="t('view.focusOnly')"
+                :aria-label="t('view.focusOnly')"
                 @click.stop="focusStream(entry.id)"
               >
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -1059,8 +1066,8 @@ const thumbPlacement = computed(() => {
               </button>
               <button
                 class="thumb-action"
-                title="Fokussieren + Ton"
-                aria-label="Fokussieren + Ton"
+                :title="t('view.focusAndAudio')"
+                :aria-label="t('view.focusAndAudio')"
                 @click.stop="focusAndPlayAudio(entry.id)"
               >
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1084,20 +1091,20 @@ const thumbPlacement = computed(() => {
 
       <section class="empty-state" v-else-if="loadError">
         <div class="empty-icon">&#9888;</div>
-        <h2>Twitch-Player nicht verfuegbar</h2>
-        <p>Das Twitch-Skript konnte nicht geladen werden. Bitte Netzwerk oder Werbeblocker pruefen und die Seite neu laden.</p>
+        <h2>{{ t('empty.loadErrorTitle') }}</h2>
+        <p>{{ t('empty.loadErrorText') }}</p>
       </section>
 
       <section class="empty-state" v-else-if="twitchReady && isPopout">
         <div class="empty-icon">📺</div>
-        <h2>Keine Streams im Popout</h2>
-        <p>Waehle links Streams aus dem Hauptfenster aus und uebernimm sie.</p>
+        <h2>{{ t('takeover.emptyTitle') }}</h2>
+        <p>{{ t('takeover.emptyText') }}</p>
       </section>
 
       <section class="empty-state" v-else-if="twitchReady">
         <div class="empty-icon">📺</div>
-        <h2>Keine Streams hinzugefuegt</h2>
-        <p>Fuege links einen Twitch-Kanal oder ein VOD hinzu, um zu beginnen.</p>
+        <h2>{{ t('empty.noStreamsTitle') }}</h2>
+        <p>{{ t('empty.noStreamsText') }}</p>
       </section>
 
       <Timeline
@@ -1196,11 +1203,17 @@ const thumbPlacement = computed(() => {
   padding-top: 36px;
 }
 
-.app-version {
+.sidebar-footer {
   position: sticky;
   bottom: 8px;
   margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   padding: 0 16px;
+}
+
+.app-version {
   text-align: center;
   font-size: 11px;
   color: var(--text-secondary);

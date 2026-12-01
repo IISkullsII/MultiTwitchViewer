@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PlayerMode, StreamEntry } from '../types'
+import { t } from '../i18n'
 
 const props = withDefaults(
   defineProps<{
@@ -32,24 +33,24 @@ function onDelayChange(id: string, evt: Event) {
 
 <template>
   <div class="player-controls">
-    <h3 v-if="entries.length > 0" class="section-title">Wiedergabe</h3>
+    <h3 v-if="entries.length > 0" class="section-title">{{ t('playback.heading') }}</h3>
     <template v-if="showPlayback && entries.length > 0">
       <div class="control-row" @click="emit('playAll')">
-        <span>Alle starten</span>
+        <span>{{ t('playback.playAll') }}</span>
         <span class="symbol">&#9654;</span>
       </div>
       <div class="control-row" @click="emit('pauseAll')">
-        <span>Alle pausieren</span>
+        <span>{{ t('playback.pauseAll') }}</span>
         <span class="symbol">&#10074;&#10074;</span>
       </div>
       <div v-if="mode === 'vod'" class="control-row" @click="emit('sync')">
-        <span>Synchronisieren</span>
+        <span>{{ t('playback.sync') }}</span>
         <span class="symbol">&#8635;</span>
       </div>
     </template>
 
     <template v-if="entries.length > 0">
-      <h3 class="section-title">Streams</h3>
+      <h3 class="section-title">{{ t('streams.heading') }}</h3>
       <ul class="stream-list">
         <li
           v-for="entry in entries"
@@ -64,7 +65,7 @@ function onDelayChange(id: string, evt: Event) {
           >
             <span class="stream-name">{{ entry.label }}</span>
             <span v-if="props.latency[entry.id]" class="latency-text">{{ props.latency[entry.id] }}</span>
-            <span class="delay-field" v-if="entry.mode === 'vod' && !props.readonlyIds.includes(entry.id)" title="Verzoegerung in Sekunden">
+            <span class="delay-field" v-if="entry.mode === 'vod' && !props.readonlyIds.includes(entry.id)" :title="t('playback.delay')">
               <input
                 class="delay-input"
                 type="number"
@@ -77,7 +78,7 @@ function onDelayChange(id: string, evt: Event) {
             <button
               v-if="!props.readonlyIds.includes(entry.id)"
               class="btn-remove"
-              title="Entfernen"
+              :title="t('playback.remove')"
               @click.stop="emit('remove', entry.id)"
             >
               &#10005;
@@ -86,7 +87,7 @@ function onDelayChange(id: string, evt: Event) {
           <button
             class="btn-speaker"
             :class="{ active: $props.activeAudioId === entry.id }"
-            :title="$props.activeAudioId === entry.id ? 'Aktiver Ton' : 'Ton umschalten'"
+            :title="$props.activeAudioId === entry.id ? t('playback.audioActive') : t('playback.audioSwitch')"
             @click="emit('setActiveAudio', entry.id)"
           >
             <span v-if="$props.activeAudioId === entry.id" class="emoji-icon">&#128266;</span>

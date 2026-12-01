@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import type { PlayerMode, StreamSpec } from '../types'
 import { parseStreamInput } from '../utils/parseStreamInput'
+import { t } from '../i18n'
 
 const props = defineProps<{
   mode: PlayerMode | null
@@ -144,23 +145,23 @@ onBeforeUnmount(() => {
     @dragover="onSectionDragOver"
     @drop="onSectionDrop"
   >
-    <h3 class="section-title">Hinzufuegen</h3>
+    <h3 class="section-title">{{ t('add.heading') }}</h3>
     <input
       v-model="input"
       type="text"
-      placeholder="Twitch-URL oder Channel-Name..."
+      :placeholder="t('add.placeholder')"
       class="input"
       @keyup.enter="handleAdd"
     />
     <span class="detected invalid" v-if="blocked">
-      {{ mode === 'vod' ? 'Im VOD-Modus nur VODs erlaubt' : 'Im Live-Modus nur Kanaele erlaubt' }}
+      {{ mode === 'vod' ? t('add.blockedVod') : t('add.blockedLive') }}
     </span>
-    <span class="detected" v-else-if="parsed?.mode === 'live'">Live erkannt</span>
-    <span class="detected vod" v-else-if="parsed?.mode === 'vod'">VOD erkannt</span>
-    <span class="detected invalid" v-else-if="input.trim()">Ungueltige Eingabe</span>
+    <span class="detected" v-else-if="parsed?.mode === 'live'">{{ t('add.liveDetected') }}</span>
+    <span class="detected vod" v-else-if="parsed?.mode === 'vod'">{{ t('add.vodDetected') }}</span>
+    <span class="detected invalid" v-else-if="input.trim()">{{ t('add.invalid') }}</span>
     <span class="detected invalid" v-if="error">{{ error }}</span>
     <div class="control-row" :class="{ disabled: !canAdd }" @click="canAdd && handleAdd()">
-      <span>Hinzufuegen</span>
+      <span>{{ t('add.button') }}</span>
       <span class="symbol">+</span>
     </div>
   </div>

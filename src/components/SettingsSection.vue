@@ -3,6 +3,8 @@ import { ref } from 'vue'
 
 const lightTheme = defineModel<boolean>('lightTheme', { required: true })
 const showLatency = defineModel<boolean>('showLatency', { required: true })
+import { t } from '../i18n'
+
 const keepChatsLoaded = defineModel<boolean>('keepChatsLoaded', { required: true })
 const hidePopoutPanels = defineModel<boolean>('hidePopoutPanels', { required: true })
 const squadSuggestions = defineModel<boolean>('squadSuggestions', { required: true })
@@ -17,28 +19,28 @@ const open = ref(false)
 <template>
   <div class="settings-section">
     <button class="section-header" @click="open = !open">
-      <span>Einstellungen</span>
+      <span>{{ t('settings.heading') }}</span>
       <span class="symbol">{{ open ? '\u25BE' : '\u25B8' }}</span>
     </button>
     <div v-if="open" class="settings-body">
       <label class="setting-row">
-        <span>Helles Design</span>
+        <span>{{ t('settings.lightTheme') }}</span>
         <input v-model="lightTheme" type="checkbox" />
       </label>
       <label class="setting-row">
-        <span>Chats im Hintergrund laden</span>
+        <span>{{ t('settings.keepChats') }}</span>
         <input v-model="keepChatsLoaded" type="checkbox" />
       </label>
       <label class="setting-row">
-        <span>Debug information</span>
+        <span>{{ t('settings.debugInfo') }}</span>
         <input v-model="showLatency" type="checkbox" />
       </label>
       <label v-if="vodMode" class="setting-row">
-        <span>Seitenpanel in Popouts ausblenden</span>
+        <span>{{ t('settings.hidePopoutPanels') }}</span>
         <input v-model="hidePopoutPanels" type="checkbox" />
       </label>
       <label class="setting-row">
-        <span>SquadStream Vorschläge (experimentell)</span>
+        <span>{{ t('settings.squad') }}</span>
         <input v-model="squadSuggestions" type="checkbox" />
       </label>
     </div>

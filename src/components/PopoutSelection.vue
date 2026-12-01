@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { DirectoryItem } from '../services/popoutBridge'
+import { t } from '../i18n'
 
 defineProps<{
   items: DirectoryItem[]
@@ -27,13 +28,13 @@ function submit() {
 
 <template>
   <div class="popout-select">
-    <h3 class="section-title">Streams uebernehmen</h3>
-    <p v-if="items.length === 0" class="hint">Keine Streams im Hauptfenster verfuegbar.</p>
+    <h3 class="section-title">{{ t('takeover.heading') }}</h3>
+    <p v-if="items.length === 0" class="hint">{{ t('takeover.none') }}</p>
     <label v-for="item in items" :key="item.id" class="select-row">
       <input type="checkbox" :checked="selected.includes(item.id)" @change="toggle(item.id)" />
       <span>{{ item.label }}</span>
     </label>
-    <button class="take-btn" :disabled="selected.length === 0" @click="submit">Uebernehmen</button>
+    <button class="take-btn" :disabled="selected.length === 0" @click="submit">{{ t('takeover.button') }}</button>
   </div>
 </template>
 

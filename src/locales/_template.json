@@ -1,0 +1,99 @@
+{
+  "Frontend": {
+    "meta": {
+      "languageName": "English"
+    },
+    "add": {
+      "heading": "Add",
+      "placeholder": "Twitch URL or channel name...",
+      "button": "Add",
+      "liveDetected": "Live detected",
+      "vodDetected": "VOD detected",
+      "invalid": "Invalid input",
+      "blockedVod": "Only VODs are allowed in VOD mode",
+      "blockedLive": "Only channels are allowed in live mode",
+      "modeMismatch": "Input does not match the current mode (live or VOD)",
+      "badUrl": "Not a valid Twitch channel",
+      "authFailed": "Twitch login failed",
+      "vodLoadFailed": "VOD could not be loaded"
+    },
+    "view": {
+      "toFocus": "Focus mode",
+      "toTiled": "Tile mode",
+      "focusOnly": "Focus only",
+      "focusAndAudio": "Focus + audio"
+    },
+    "playback": {
+      "heading": "Playback",
+      "playAll": "Play all",
+      "pauseAll": "Pause all",
+      "sync": "Synchronize",
+      "audioActive": "Active audio",
+      "audioSwitch": "Switch audio",
+      "remove": "Remove",
+      "delay": "Delay in seconds"
+    },
+    "streams": {
+      "heading": "Streams",
+      "latency": "Latency {seconds} s",
+      "latencyUnknown": "–",
+      "popoutSuffix": " (Popout)",
+      "vodLabel": "Video {id}"
+    },
+    "takeover": {
+      "heading": "Take over streams",
+      "none": "No streams available in the main window.",
+      "button": "Take over",
+      "emptyTitle": "No streams in this popout",
+      "emptyText": "Select streams from the main window and take them over."
+    },
+    "empty": {
+      "noStreamsTitle": "No streams added",
+      "noStreamsText": "Add a Twitch channel or VOD on the left to get started.",
+      "loadErrorTitle": "Twitch player unavailable",
+      "loadErrorText": "The Twitch script could not be loaded. Check your network or ad blocker and reload the page."
+    },
+    "tile": {
+      "playerError": "Player could not be loaded"
+    },
+    "timeline": {
+      "skipBack5": "Back 5 seconds",
+      "skipBack10": "Back 10 seconds",
+      "skipForward5": "Forward 5 seconds",
+      "skipForward10": "Forward 10 seconds"
+    },
+    "chat": {
+      "open": "Open chat",
+      "close": "Close chat",
+      "tab": "Chat {channel}"
+    },
+    "settings": {
+      "heading": "Settings",
+      "lightTheme": "Light theme",
+      "keepChats": "Keep chats loaded in background",
+      "debugInfo": "Debug information",
+      "hidePopoutPanels": "Hide side panel in popouts",
+      "squad": "SquadStream suggestions (experimental)"
+    },
+    "squad": {
+      "heading": "Found SquadMembers"
+    },
+    "popout": {
+      "create": "Create popout"
+    },
+    "link": {
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "failed": "Link could not be copied"
+    },
+    "version": {
+      "build": "Build {build}"
+    }
+  },
+  "Debug": {
+    "embedUnavailable": "Twitch embed script could not be loaded"
+  },
+  "Docs": {
+    "note": "Keys under Frontend are visible to users. Debug and Docs are for developers only. Copy this file to a new language code, for example fr-FR.json, and translate the values under Frontend."
+  }
+}

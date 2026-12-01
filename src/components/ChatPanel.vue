@@ -13,6 +13,8 @@ const emit = defineEmits<{
   toggle: []
 }>()
 
+import { t } from '../i18n'
+
 const parent = window.location.hostname || 'localhost'
 
 function chatUrl(channel: string): string {
@@ -26,7 +28,7 @@ function chatUrl(channel: string): string {
     <div class="chat-header">
       <button
         class="chat-toggle"
-        :title="collapsed ? 'Chat öffnen' : 'Chat schließen'"
+        :title="collapsed ? t('chat.open') : t('chat.close')"
         @click="emit('toggle')"
       >
         {{ collapsed ? '\u25C0' : '\u25B6' }}
@@ -49,7 +51,7 @@ function chatUrl(channel: string): string {
           v-if="keepLoaded || channel === activeChannel"
           v-show="channel === activeChannel"
           class="chat-frame"
-          :title="`Chat ${channel}`"
+          :title="t('chat.tab', { channel })"
           :src="chatUrl(channel)"
           sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-modals"
         ></iframe>

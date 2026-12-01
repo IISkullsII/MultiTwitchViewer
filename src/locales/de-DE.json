@@ -1,0 +1,99 @@
+{
+  "Frontend": {
+    "meta": {
+      "languageName": "Deutsch"
+    },
+    "add": {
+      "heading": "Hinzufügen",
+      "placeholder": "Twitch-URL oder Kanalname...",
+      "button": "Hinzufügen",
+      "liveDetected": "Live erkannt",
+      "vodDetected": "VOD erkannt",
+      "invalid": "Ungültige Eingabe",
+      "blockedVod": "Im VOD-Modus sind nur VODs erlaubt",
+      "blockedLive": "Im Live-Modus sind nur Kanäle erlaubt",
+      "modeMismatch": "Eingabe passt nicht zum aktuellen Modus (Live oder VOD)",
+      "badUrl": "Kein gültiger Twitch-Kanal",
+      "authFailed": "Twitch-Anmeldung fehlgeschlagen",
+      "vodLoadFailed": "VOD konnte nicht geladen werden"
+    },
+    "view": {
+      "toFocus": "Fokusmodus",
+      "toTiled": "Kachelmodus",
+      "focusOnly": "Nur fokussieren",
+      "focusAndAudio": "Fokussieren + Ton"
+    },
+    "playback": {
+      "heading": "Wiedergabe",
+      "playAll": "Alle starten",
+      "pauseAll": "Alle pausieren",
+      "sync": "Synchronisieren",
+      "audioActive": "Aktiver Ton",
+      "audioSwitch": "Ton umschalten",
+      "remove": "Entfernen",
+      "delay": "Verzögerung in Sekunden"
+    },
+    "streams": {
+      "heading": "Streams",
+      "latency": "Latenz {seconds} s",
+      "latencyUnknown": "–",
+      "popoutSuffix": " (Popout)",
+      "vodLabel": "Video {id}"
+    },
+    "takeover": {
+      "heading": "Streams übernehmen",
+      "none": "Keine Streams im Hauptfenster verfügbar.",
+      "button": "Übernehmen",
+      "emptyTitle": "Keine Streams im Popout",
+      "emptyText": "Wähle links Streams aus dem Hauptfenster aus und übernimm sie."
+    },
+    "empty": {
+      "noStreamsTitle": "Keine Streams hinzugefügt",
+      "noStreamsText": "Füge links einen Twitch-Kanal oder ein VOD hinzu, um zu beginnen.",
+      "loadErrorTitle": "Twitch-Player nicht verfügbar",
+      "loadErrorText": "Das Twitch-Skript konnte nicht geladen werden. Bitte Netzwerk oder Werbeblocker prüfen und die Seite neu laden."
+    },
+    "tile": {
+      "playerError": "Player konnte nicht geladen werden"
+    },
+    "timeline": {
+      "skipBack5": "5 Sekunden zurück",
+      "skipBack10": "10 Sekunden zurück",
+      "skipForward5": "5 Sekunden vor",
+      "skipForward10": "10 Sekunden vor"
+    },
+    "chat": {
+      "open": "Chat öffnen",
+      "close": "Chat schließen",
+      "tab": "Chat {channel}"
+    },
+    "settings": {
+      "heading": "Einstellungen",
+      "lightTheme": "Helles Design",
+      "keepChats": "Chats im Hintergrund laden",
+      "debugInfo": "Debug-Informationen",
+      "hidePopoutPanels": "Seitenpanel in Popouts ausblenden",
+      "squad": "SquadStream-Vorschläge (experimentell)"
+    },
+    "squad": {
+      "heading": "Found SquadMembers"
+    },
+    "popout": {
+      "create": "Popout erstellen"
+    },
+    "link": {
+      "copy": "Link kopieren",
+      "copied": "Link kopiert",
+      "failed": "Link konnte nicht kopiert werden"
+    },
+    "version": {
+      "build": "Build {build}"
+    }
+  },
+  "Debug": {
+    "embedUnavailable": "Twitch-Embed-Skript konnte nicht geladen werden"
+  },
+  "Docs": {
+    "note": "Schlüssel unter Frontend sind für Nutzer sichtbar. Debug und Docs sind nur für Entwickler."
+  }
+}

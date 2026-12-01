@@ -2,6 +2,7 @@
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 import type { StreamEntry } from '../types'
 import type { TwitchPlayer as TwitchPlayerType } from '../composables/useTwitchEmbed'
+import { t } from '../i18n'
 
 const props = defineProps<{
   entry: StreamEntry
@@ -44,7 +45,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="player-wrapper">
     <div :id="containerId" class="player-container"></div>
-    <div v-if="hasError" class="player-error">Player konnte nicht geladen werden</div>
+    <div v-if="hasError" class="player-error">{{ t('tile.playerError') }}</div>
   </div>
 </template>
 

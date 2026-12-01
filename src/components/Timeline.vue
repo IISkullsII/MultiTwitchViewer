@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { t, locale } from '../i18n'
 
 export interface TimelineBar {
   id: string
@@ -36,17 +37,17 @@ function handleClick(evt: MouseEvent) {
 }
 
 function formatTime(ms: number): string {
-  return new Date(ms).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'medium' })
+  return new Date(ms).toLocaleString(locale.value, { dateStyle: 'short', timeStyle: 'medium' })
 }
 </script>
 
 <template>
   <div class="timeline">
     <div class="skip-group">
-      <button class="skip-btn" title="5 Sekunden zurueck" aria-label="5 Sekunden zurueck" @click="emit('skip', -5)">
+      <button class="skip-btn" :title="t('timeline.skipBack5')" :aria-label="t('timeline.skipBack5')" @click="emit('skip', -5)">
         <svg viewBox="0 0 12 12"><polygon points="9,1 3,6 9,11" /></svg>
       </button>
-      <button class="skip-btn" title="10 Sekunden zurueck" aria-label="10 Sekunden zurueck" @click="emit('skip', -10)">
+      <button class="skip-btn" :title="t('timeline.skipBack10')" :aria-label="t('timeline.skipBack10')" @click="emit('skip', -10)">
         <svg viewBox="0 0 12 12"><polygon points="6,1 0,6 6,11" /><polygon points="12,1 6,6 12,11" /></svg>
       </button>
     </div>
@@ -73,10 +74,10 @@ function formatTime(ms: number): string {
       </div>
     </div>
     <div class="skip-group">
-      <button class="skip-btn" title="10 Sekunden vor" aria-label="10 Sekunden vor" @click="emit('skip', 10)">
+      <button class="skip-btn" :title="t('timeline.skipForward10')" :aria-label="t('timeline.skipForward10')" @click="emit('skip', 10)">
         <svg viewBox="0 0 12 12"><polygon points="0,1 6,6 0,11" /><polygon points="6,1 12,6 6,11" /></svg>
       </button>
-      <button class="skip-btn" title="5 Sekunden vor" aria-label="5 Sekunden vor" @click="emit('skip', 5)">
+      <button class="skip-btn" :title="t('timeline.skipForward5')" :aria-label="t('timeline.skipForward5')" @click="emit('skip', 5)">
         <svg viewBox="0 0 12 12"><polygon points="3,1 9,6 3,11" /></svg>
       </button>
     </div>
